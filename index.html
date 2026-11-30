@@ -1,0 +1,1099 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>김동성 | AI 엔지니어 포트폴리오</title>
+  <meta name="description" content="김동성 AI 엔지니어 포트폴리오. LLM, RAG, AI Agent, 데이터 파이프라인 및 백엔드 연동 프로젝트 정리." />
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-elevated: #111b2e;
+      --bg-card: #152238;
+      --bg-card-hover: #1a2a44;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(190, 242, 100, 0.4);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-soft: #cbd5e1;
+      --accent: #bef264;
+      --accent-dim: rgba(190, 242, 100, 0.12);
+      --cyan: #38bdf8;
+      --cyan-dim: rgba(56, 189, 248, 0.12);
+      --radius: 14px;
+      --shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
+      --max-w: 1080px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: "Pretendard Variable", "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(190, 242, 100, 0.07), transparent 36%),
+        radial-gradient(circle at 88% 16%, rgba(56, 189, 248, 0.08), transparent 40%);
+      color: var(--text);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 18, 32, 0.86);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--border-strong);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.95rem, 4.2vw, 3.05rem);
+      line-height: 1.24;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 820px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--text-soft);
+      max-width: 760px;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0b1220;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #d9f99d;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      padding: 52px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .info-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .info-card h3 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-soft);
+    }
+
+    .info-list strong {
+      color: var(--text);
+      display: block;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .info-sub {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Filter Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--bg-elevated);
+      color: var(--text-soft);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #0b1220;
+      border-color: var(--accent);
+    }
+
+    .toggle-all-btn {
+      background: transparent;
+      color: var(--cyan);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle-all-btn:hover {
+      background: var(--cyan-dim);
+    }
+
+    /* Project Cards */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .project-card:hover {
+      border-color: rgba(190, 242, 100, 0.32);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-summary {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: inherit;
+      text-align: left;
+      padding: 22px 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-family: inherit;
+    }
+
+    .project-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .project-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      border: 1px solid rgba(190, 242, 100, 0.28);
+    }
+
+    .badge-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .expand-indicator {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .project-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .project-one-liner {
+      font-size: 0.95rem;
+      color: var(--text-soft);
+    }
+
+    .project-body {
+      display: none;
+      padding: 0 24px 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .project-card.open .project-body {
+      display: block;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .detail-box {
+      background: rgba(11, 18, 32, 0.52);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 15px 16px;
+    }
+
+    .detail-box h4 {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .detail-box p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    .detail-footer {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      color: var(--text-soft);
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .repo-link {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Toolkit */
+    .toolkit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .toolkit-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .toolkit-card h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0 56px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 0 36px; }
+      .project-summary { padding: 18px; }
+      .project-body { padding: 0 18px 18px; }
+    }
+
+    @media print {
+      body { background: #ffffff; color: #0f172a; }
+      header, .controls, .hero-actions { display: none !important; }
+      .project-body { display: block !important; }
+      .project-card, .info-card, .toolkit-card, .detail-box {
+        background: #ffffff;
+        border-color: #cbd5e1;
+        color: #0f172a;
+        break-inside: avoid;
+      }
+      .hero h1 span, .section-label, .info-card h3, .detail-box h4, .badge {
+        color: #1e293b;
+        background: #f1f5f9;
+        border-color: #cbd5e1;
+      }
+      .hero-desc, .info-list, .project-one-liner, .detail-box p, .tag {
+        color: #334155;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>김동성 | AI 엔지니어</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 섹션">
+        <a href="#overview">경험 및 교육</a>
+        <a href="#projects">프로젝트</a>
+        <a href="#toolkit">기술 스택</a>
+        <a href="https://github.com/1kds" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">AI 엔지니어 포트폴리오 (2026-11-30 기준)</div>
+        <h1>데이터를 이해하고, <span>근거가 확인되는 AI</span>를 실제 서비스로 연결합니다.</h1>
+        <p class="hero-desc">
+          안녕하세요, AI 엔지니어를 지향하는 김동성입니다. 모델 출력만 만드는 데 그치지 않고 문서 처리, RAG 검색, 파인튜닝과 평가, API 연동, 사용자의 최종 확인까지 이어지는 흐름을 설계하고 검증합니다.
+        </p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+          <a href="https://github.com/1kds" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub (1kds)</a>
+          <a href="mailto:ehdtjd6468@naver.com" class="btn btn-secondary">이메일 문의</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="overview">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label">Overview</div>
+            <h2 class="section-title">한눈에 보는 학력, 교육 및 연구 활동</h2>
+          </div>
+        </div>
+
+        <div class="overview-grid">
+          <div class="info-card">
+            <h3>학력</h3>
+            <ul class="info-list">
+              <li>
+                <strong>건국대학교 컴퓨터공학부</strong>
+                <div class="info-sub">2025.03 편입 ~ 2027.02 졸업예정</div>
+              </li>
+              <li>
+                <strong>입사 가능 시점</strong>
+                <div class="info-sub">2026년 12월 17일 수업 종료 이후, 12월 후반부터 장기 근무 가능</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>교육 이수</h3>
+            <ul class="info-list">
+              <li>
+                <strong>주식회사 구름 생성 AI 응용 서비스 개발자 양성 과정 10회차</strong>
+                <div class="info-sub">2025.12 ~ 2026.11 (2026.11.23 수료 완료)</div>
+              </li>
+              <li>
+                <strong>코멘토 AI 에이전트 개발 교육</strong>
+                <div class="info-sub">2026.07 이수 (인정 6시간)</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>연구 활동 및 대외활동</h3>
+            <ul class="info-list">
+              <li>
+                <strong>AI 연구실 학부연구생 (연구 활동)</strong>
+                <div class="info-sub">2025.12 ~ 2026.08 | MemGPT 논문 및 Letta 코드 분석 등 연구 활동 수행</div>
+              </li>
+              <li>
+                <strong>구름 유니브 및 서경대학교 학생회</strong>
+                <div class="info-sub">구름 유니브 (2025.03 ~ 2025.12, 스터디 및 해커톤) / 학생회 구성원 (2023.03 ~ 2023.12)</div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="info-card">
+            <h3>자격 및 어학</h3>
+            <ul class="info-list">
+              <li>
+                <strong>SQLD 취득</strong>
+                <div class="info-sub">한국데이터산업진흥원</div>
+              </li>
+              <li>
+                <strong>정보처리기사 필기 합격</strong>
+                <div class="info-sub">최종 취득 전 단계</div>
+              </li>
+              <li>
+                <strong>TOEIC 625점</strong>
+                <div class="info-sub">영어 문서 및 논문 독해 활용</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label">Projects</div>
+            <h2 class="section-title">주요 프로젝트 (8건)</h2>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="filter-group" role="tablist" aria-label="프로젝트 카테고리">
+            <button type="button" class="filter-btn active" data-filter="all">전체 (8)</button>
+            <button type="button" class="filter-btn" data-filter="agent-rag">LLM / RAG / Agent (3)</button>
+            <button type="button" class="filter-btn" data-filter="data">데이터 / ML (2)</button>
+            <button type="button" class="filter-btn" data-filter="service">서비스 / AI 연동 (3)</button>
+          </div>
+          <button type="button" class="toggle-all-btn" id="toggleAllBtn">전체 펼치기</button>
+        </div>
+
+        <div class="project-list" id="projectList">
+          <!-- 1. ProjectMate -->
+          <article class="project-card open" data-category="agent-rag">
+            <button type="button" class="project-summary" aria-expanded="true">
+              <div class="project-top">
+                <div class="project-badges">
+                  <span class="badge">LLM / RAG / Agent</span>
+                  <span class="badge-meta">2026.08.01 ~ 2026.11.21 | 2인 팀 (CareerFlow 기능 담당)</span>
+                </div>
+                <span class="expand-indicator">접기</span>
+              </div>
+              <div class="project-title">ProjectMate (이력서 역량 분석 기능 CareerFlow)</div>
+              <div class="project-one-liner">PDF 또는 텍스트 이력서의 기술 경험을 목표 직무와 비교해 20개 템플릿 중 프로젝트와 팀 역할을 추천하는 웹 서비스에서 이력서 분석과 LLM 연동을 담당했습니다.</div>
+            </button>
+            <div class="project-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>문제와 접근</h4>
+                  <p>이력서에 적힌 학습 예정 기술, 계획 기술, 팀원이 사용한 기술이 본인의 실제 사용 경험으로 잘못 분류되는 오류가 발생했습니다. 지원자 단위로 데이터를 나누고 프로젝트 제목, 담당 업무, 사용 기술을 함께 읽도록 학습 데이터를 재구성했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>본인 담당과 구현</h4>
+                  <p>CareerFlow의 이력서 입력 및 역량 분석, Qwen3 4B의 MLX 기반 QLoRA 파인튜닝과 평가, 프로젝트 및 팀 역할 추천 연결, 외부 LLM API 비교와 연동을 맡았습니다. 웹에서는 코드가 기술 후보와 원문 근거를 찾아 모델에 전달하고 사용자가 판정을 수정할 수 있게 설계했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>검증 결과와 한계</h4>
+                  <p>학습에 포함하지 않은 실제 이력서 4건 기준 Macro F1은 기본 모델 0.146, LoRA v6 0.228, 키워드 규칙 0.312였으며 학습을 실제 사용으로 분류하는 오류가 남았습니다. 외부 LLM 3종의 한 문장 소개를 원문 충실도, 구체성, 가독성과 응답 시간, 토큰 사용량으로 비교해 서비스용 모델을 선정했습니다.</p>
+                </div>
+              </div>
+              <div class="detail-footer">
+                <div class="tag-row">
+                  <span class="tag">Next.js</span>
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag">Qwen3 4B</span>
+                  <span class="tag">MLX</span>
+                  <span class="tag">QLoRA</span>
+                  <span class="tag">OpenAI API</span>
+                </div>
+                <a class="repo-link" href="https://github.com/ParkHyunS1k/Final_project/pull/59" target="_blank" rel="noopener noreferrer">운영용 PR 확인</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 2. 개인정보보호 문서 비교 검토 도구 -->
+          <article class="project-card" data-category="agent-rag">
+            <button type="button" class="project-summary" aria-expanded="false">
+              <div class="project-top">
+                <div class="project-badges">
+                  <span class="badge">LLM / RAG / Agent</span>
+                  <span class="badge-meta">2026.07 ~ 2026.08 | 4인 팀 (팀장, RAG 설계 및 조율)</span>
+                </div>
+                <span class="expand-indicator">펼치기</span>
+              </div>
+              <div class="project-title">개인정보보호 문서 비교 검토 도구</div>
+              <div class="project-one-liner">업무 매뉴얼과 개인정보보호 관련 법령을 검색하고 대조해 검토 근거와 2차 검토 결과를 제시하는 RAG 문서 검토 시스템입니다.</div>
+            </button>
+            <div class="project-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>문제와 접근</h4>
+                  <p>업무 매뉴얼 PDF에는 표, 이미지, 흐름도가 많아 일반 텍스트 추출만으로는 구조 정보가 누락되었습니다. 또한 단일 생성 결과만으로는 법령 대조 오류와 불확실한 항목을 걸러내기 어려웠습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>본인 담당과 구현</h4>
+                  <p>팀장으로서 RAG 파이프라인 설계와 팀 조율을 맡았습니다. pdfplumber와 PyMuPDF로 표, 이미지, 도형이 많은 페이지를 판별해 2배 해상도 이미지로 렌더링하고 시각 모델로 Markdown 표와 Mermaid 코드로 변환해 캐시했습니다. BGE-M3 dense/sparse 벡터를 Qdrant에 저장하고 하이브리드 검색과 원문 대조 2차 검토 기능을 구현했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>결과와 한계</h4>
+                  <p>변환 결과물 JSON에서 표와 흐름도 변환 흔적 및 2차 검토 동작을 확인했습니다. 구조 복원 정확도나 품질 개선율은 별도로 정량 측정하지 않았으며, 복잡한 분기와 서식은 원본 확인이 필요합니다.</p>
+                </div>
+              </div>
+              <div class="detail-footer">
+                <div class="tag-row">
+                  <span class="tag">Python</span>
+                  <span class="tag">BGE-M3</span>
+                  <span class="tag">Qdrant</span>
+                  <span class="tag">pdfplumber</span>
+                  <span class="tag">PyMuPDF</span>
+                  <span class="tag">RAG</span>
+                </div>
+                <a class="repo-link" href="https://github.com/1kds/compliance-audit-ai" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 3. 금융 문서 RAG 및 ETF 상담 에이전트 -->
+          <article class="project-card" data-category="agent-rag">
+            <button type="button" class="project-summary" aria-expanded="false">
+              <div class="project-top">
+                <div class="project-badges">
+                  <span class="badge">LLM / RAG / Agent</span>
+                  <span class="badge-meta">2026.07 | 개인 프로젝트 (코멘토 멘토링)</span>
+                </div>
+                <span class="expand-indicator">펼치기</span>
+              </div>
+              <div class="project-title">금융 문서 RAG 및 ETF 상담 에이전트</div>
+              <div class="project-one-liner">금융 문서를 파싱하고 FAISS 검색과 Gemini 임베딩으로 출처 기반 수준별 설명을 제공하는 Streamlit 상담 에이전트입니다.</div>
+            </button>
+            <div class="project-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>문제와 접근</h4>
+                  <p>초기 프로토타입에서는 질의가 들어올 때마다 문서를 다시 처리하고 벡터 인덱스를 생성해 응답 지연과 반복 연산이 발생했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>본인 담당과 구현</h4>
+                  <p>금융 문서 파싱, 청킹, Gemini 임베딩, FAISS 검색, 출처 표기 답변, 사용자 수준별 설명 UI를 구현했습니다. 멘토 피드백을 반영해 전처리와 인덱스 구축 단계를 분리하고 FAISS 인덱스를 저장해 재사용하도록 개선했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>결과와 한계</h4>
+                  <p>반복 임베딩 없이 바로 검색이 이어지는 구조로 정리했습니다. 시간 및 비용 절감률은 별도 측정하지 않았으며, AWS 배포 아키텍처는 구상 단계와 실제 운영을 구분해 기록했습니다.</p>
+                </div>
+              </div>
+              <div class="detail-footer">
+                <div class="tag-row">
+                  <span class="tag">Python</span>
+                  <span class="tag">Gemini API</span>
+                  <span class="tag">FAISS</span>
+                  <span class="tag">Streamlit</span>
+                  <span class="tag">RAG</span>
+                </div>
+                <a class="repo-link" href="https://github.com/1kds/etf-smart-advisor" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 4. HandTalk -->
+          <article class="project-card" data-category="service">
+            <button type="button" class="project-summary" aria-expanded="false">
+              <div class="project-top">
+                <div class="project-badges">
+                  <span class="badge">서비스 / AI 연동</span>
+                  <span class="badge-meta">2026.03 ~ 2026.12 (종료 예정) | 3인 졸업프로젝트</span>
+                </div>
+                <span class="expand-indicator">펼치기</span>
+              </div>
+              <div class="project-title">HandTalk (수어 인식 AI 및 학습 지원 서비스)</div>
+              <div class="project-one-liner">손 관절 좌표와 센서 특징을 활용해 수어 단어 및 문장을 추론하고 FastAPI WebSocket 서버와 연동하는 졸업프로젝트입니다.</div>
+            </button>
+            <div class="project-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>문제와 접근</h4>
+                  <p>초기 자체 수집 데이터(수어 9개 단어, 동작 샘플 90개)만으로는 다양한 수어 표현을 다루기 어려웠습니다. 이를 보완하기 위해 AI Hub 데이터 기반 Transformer 모델로 확장하고 ONNX 추론 서버와 연결했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>본인 담당과 구현</h4>
+                  <p>3인 팀에서 AI 모델과 FastAPI 백엔드 기능의 기획, 실행, 오류 확인을 담당했습니다. 초기 BiGRU와 Attention 기반 파이프라인에 이어 272차원 입력(양손 좌표 126, flex 10, 변화량 136)을 사용하는 Transformer 단어 모델(2,947클래스)과 문장 모델(시점별 451기호 CTC 디코딩)의 ONNX 서버 추론 및 WebSocket 흐름을 점검했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>검증 결과와 한계</h4>
+                  <p>합성 입력 (1, 60, 272) 기준 ONNX Runtime 로컬 추론과 FastAPI HTTP 및 WebSocket 세션 동작을 실행 확인했습니다. AI Hub 학습 이후의 실제 정답 평가 정확도와 총 학습 샘플 수는 별도 평가 로그 확인이 필요합니다.</p>
+                </div>
+              </div>
+              <div class="detail-footer">
+                <div class="tag-row">
+                  <span class="tag">PyTorch</span>
+                  <span class="tag">Transformer</span>
+                  <span class="tag">ONNX Runtime</span>
+                  <span class="tag">FastAPI</span>
+                  <span class="tag">WebSocket</span>
+                </div>
+                <a class="repo-link" href="https://github.com/handtalk-team/handTalk" target="_blank" rel="noopener noreferrer">팀 저장소</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 5. 분산 데이터 분석 플랫폼 -->
+          <article class="project-card" data-category="data">
+            <button type="button" class="project-summary" aria-expanded="false">
+              <div class="project-top">
+                <div class="project-badges">
+                  <span class="badge">데이터 / ML</span>
+                  <span class="badge-meta">2026.04 ~ 2026.06 | 4인 팀 (데이터 수집 모듈 및 Parquet 규약)</span>
+                </div>
+                <span class="expand-indicator">펼치기</span>
+              </div>
+              <div class="project-title">분산 데이터 분석 플랫폼</div>
+              <div class="project-one-liner">주식 시세, 재무제표, 뉴스 감성 데이터를 수집해 Parquet 규약으로 적재하고 팀의 Spark 및 K3s 분석 환경과 연동한 프로젝트입니다.</div>
+            </button>
+            <div class="project-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>문제와 접근</h4>
+                  <p>시세, 재무, 뉴스처럼 출처와 형식이 서로 다른 금융 데이터를 분산 분석 파이프라인에 안정적으로 넘기기 위해 일관된 수집 구조와 파일 규약이 필요했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>본인 담당과 구현</h4>
+                  <p>pykrx, DART, BeautifulSoup 기반 수집 모듈과 Gemini 연계 뉴스 감성 수집, Parquet 저장 규약을 담당하고 팀원이 구축한 Spark, K3s, 대시보드 환경에 통합했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>결과와 한계</h4>
+                  <p>최종 보고서(2026-06-15) 기준 OHLCV 2,768종목, 재무 2,721종목, 뉴스 2,146건으로 1회 E2E 통합을 검증했습니다. 최종 검증은 hostPath 기반으로 수행했으며 장기 무중단 운영 환경과는 구분됩니다.</p>
+                </div>
+              </div>
+              <div class="detail-footer">
+                <div class="tag-row">
+                  <span class="tag">Python</span>
+                  <span class="tag">Parquet</span>
+                  <span class="tag">pykrx</span>
+                  <span class="tag">DART</span>
+                  <span class="tag">Gemini API</span>
+                  <span class="tag">Spark 연동</span>
+                </div>
+                <a class="repo-link" href="https://github.com/1kds/stock-platform" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 6. 금융 시계열 예측 -->
+          <article class="project-card" data-category="data">
+            <button type="button" class="project-summary" aria-expanded="false">
+              <div class="project-top">
+                <div class="project-badges">
+                  <span class="badge">데이터 / ML</span>
+                  <span class="badge-meta">2026.04 ~ 2026.06 | 4인 팀 (파이프라인, LSTM, 목표 전환 제안)</span>
+                </div>
+                <span class="expand-indicator">펼치기</span>
+              </div>
+              <div class="project-title">금융 시계열 예측</div>
+              <div class="project-one-liner">기계학습 수업 4인 팀 프로젝트에서 데이터 특성에 맞춰 수익률 예측에서 실현변동성 예측으로 문제 정의를 전환한 경험입니다.</div>
+            </button>
+            <div class="project-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>문제와 접근</h4>
+                  <p>초기에는 주가 수익률을 직접 예측하고 뉴스 감성을 결합하려 했으나, 수익률 잡음이 크고 뉴스 정보는 이미 가격에 반영되어 예측이 불안정했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>본인 담당과 구현</h4>
+                  <p>데이터 파이프라인, LSTM 모델, 비교 실험을 담당하며 예측 목표를 향후 5거래일 실현변동성으로 전환하자고 제안했습니다. 뉴스 결합 역시 실험을 거쳐 한계를 확인한 뒤 최종 입력에서 제외했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>결과와 한계</h4>
+                  <p>팀원의 후기 변동성 모델과 대시보드 구현으로 이어져 삼성전자, SK하이닉스, 현대차 3종목에서 팀 최선 모델 기준 R² 0.31, 0.15, 0.29를 얻었습니다. 이는 팀 전체 결과이며 본인 단일 LSTM 모델만의 성과와 구분합니다.</p>
+                </div>
+              </div>
+              <div class="detail-footer">
+                <div class="tag-row">
+                  <span class="tag">Python</span>
+                  <span class="tag">PyTorch</span>
+                  <span class="tag">LSTM</span>
+                  <span class="tag">시계열 분석</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- 7. Hand Asset -->
+          <article class="project-card" data-category="service">
+            <button type="button" class="project-summary" aria-expanded="false">
+              <div class="project-top">
+                <div class="project-badges">
+                  <span class="badge">서비스 / AI 연동</span>
+                  <span class="badge-meta">2026.04 (1박 2일 해커톤) | 6인 팀</span>
+                </div>
+                <span class="expand-indicator">펼치기</span>
+              </div>
+              <div class="project-title">Hand Asset</div>
+              <div class="project-one-liner">지도 기반 부동산 매물 탐색과 AI 상담 화면을 Next.js 및 React로 구현하고 프롬프트를 개선한 해커톤 프로젝트입니다.</div>
+            </button>
+            <div class="project-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>본인 담당과 구현</h4>
+                  <p>6인 해커톤 팀에서 Next.js 및 React 기반 지도 매물 탐색 화면과 AI 상담 프론트엔드 구현, 상담 응답 품질을 높이기 위한 프롬프트 개선을 맡았습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>범위와 주의사항</h4>
+                  <p>1박 2일 해커톤 프로토타입 구현 경험이며, 별도 서비스 출시나 수상 실적은 없습니다.</p>
+                </div>
+              </div>
+              <div class="detail-footer">
+                <div class="tag-row">
+                  <span class="tag">Next.js</span>
+                  <span class="tag">React</span>
+                  <span class="tag">Prompt Engineering</span>
+                </div>
+                <a class="repo-link" href="https://github.com/9oormthonTeam2/Frontend" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 8. 만나봄 -->
+          <article class="project-card" data-category="service">
+            <button type="button" class="project-summary" aria-expanded="false">
+              <div class="project-top">
+                <div class="project-badges">
+                  <span class="badge">서비스 / AI 연동</span>
+                  <span class="badge-meta">2025.08 시작 | 5인 팀 (프론트엔드 단독 담당)</span>
+                </div>
+                <span class="expand-indicator">펼치기</span>
+              </div>
+              <div class="project-title">만나봄</div>
+              <div class="project-one-liner">React Native 기반으로 인증과 실시간 채팅 연동을 단독 담당한 모바일 앱 팀 프로젝트입니다.</div>
+            </button>
+            <div class="project-body">
+              <div class="detail-grid">
+                <div class="detail-box">
+                  <h4>본인 담당과 구현</h4>
+                  <p>5인 팀에서 React Native 프론트엔드를 단독으로 맡아 사용자 인증 흐름과 실시간 채팅 API 연동을 구현했습니다.</p>
+                </div>
+                <div class="detail-box">
+                  <h4>범위와 주의사항</h4>
+                  <p>팀 프로젝트 개발 경험이며, 정식 스토어 출시나 수상 실적은 없습니다.</p>
+                </div>
+              </div>
+              <div class="detail-footer">
+                <div class="tag-row">
+                  <span class="tag">React Native</span>
+                  <span class="tag">인증 연동</span>
+                  <span class="tag">실시간 채팅</span>
+                </div>
+                <a class="repo-link" href="https://github.com/mannabom/mannabomFront" target="_blank" rel="noopener noreferrer">GitHub 저장소</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="toolkit">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-label">Toolkit</div>
+            <h2 class="section-title">주요 사용 기술</h2>
+          </div>
+        </div>
+
+        <div class="toolkit-grid">
+          <div class="toolkit-card">
+            <h3>LLM, RAG 및 AI 모델</h3>
+            <div class="tag-row">
+              <span class="tag">OpenAI API</span>
+              <span class="tag">Gemini API</span>
+              <span class="tag">Qwen3 4B</span>
+              <span class="tag">MLX / QLoRA</span>
+              <span class="tag">BGE-M3</span>
+              <span class="tag">Qdrant</span>
+              <span class="tag">FAISS</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">ONNX Runtime</span>
+            </div>
+          </div>
+
+          <div class="toolkit-card">
+            <h3>언어 및 데이터</h3>
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">SQL (SQLD)</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">SQLite</span>
+              <span class="tag">Parquet</span>
+              <span class="tag">pdfplumber</span>
+              <span class="tag">PyMuPDF</span>
+            </div>
+          </div>
+
+          <div class="toolkit-card">
+            <h3>백엔드 및 프론트엔드</h3>
+            <div class="tag-row">
+              <span class="tag">FastAPI</span>
+              <span class="tag">WebSocket</span>
+              <span class="tag">Next.js</span>
+              <span class="tag">React</span>
+              <span class="tag">React Native</span>
+              <span class="tag">Streamlit</span>
+              <span class="tag">Git / PR 리뷰</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>김동성 AI 엔지니어 포트폴리오 (최종 갱신 2026-11-30)</div>
+      <div>
+        <a class="repo-link" href="https://github.com/1kds" target="_blank" rel="noopener noreferrer">github.com/1kds</a>
+        &nbsp;|&nbsp;
+        <a class="repo-link" href="mailto:ehdtjd6468@naver.com">ehdtjd6468@naver.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.project-card'));
+    const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+    const toggleAllBtn = document.getElementById('toggleAllBtn');
+
+    function setCardState(card, open) {
+      card.classList.toggle('open', open);
+      const btn = card.querySelector('.project-summary');
+      const indicator = card.querySelector('.expand-indicator');
+      if (btn) btn.setAttribute('aria-expanded', String(open));
+      if (indicator) indicator.textContent = open ? '접기' : '펼치기';
+    }
+
+    cards.forEach((card) => {
+      const btn = card.querySelector('.project-summary');
+      btn.addEventListener('click', () => {
+        setCardState(card, !card.classList.contains('open'));
+        updateToggleAllLabel();
+      });
+    });
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const match = filter === 'all' || card.dataset.category === filter;
+          card.classList.toggle('hidden', !match);
+        });
+        updateToggleAllLabel();
+      });
+    });
+
+    function updateToggleAllLabel() {
+      const visible = cards.filter((c) => !c.classList.contains('hidden'));
+      const allOpen = visible.length > 0 && visible.every((c) => c.classList.contains('open'));
+      toggleAllBtn.textContent = allOpen ? '전체 접기' : '전체 펼치기';
+    }
+
+    toggleAllBtn.addEventListener('click', () => {
+      const visible = cards.filter((c) => !c.classList.contains('hidden'));
+      const allOpen = visible.every((c) => c.classList.contains('open'));
+      visible.forEach((c) => setCardState(c, !allOpen));
+      updateToggleAllLabel();
+    });
+  </script>
+</body>
+</html>
